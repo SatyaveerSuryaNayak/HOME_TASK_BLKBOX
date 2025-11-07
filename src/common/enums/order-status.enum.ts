@@ -1,0 +1,13 @@
+export enum OrderInternalStatus {
+  PENDING_REVIEW = 'PENDING_REVIEW',
+  IN_PROGRESS = 'IN_PROGRESS',
+  COMPLETED_BY_TEAM_B = 'COMPLETED_BY_TEAM_B',
+  DELIVERED = 'DELIVERED',
+  REVISION_REQUESTED = 'REVISION_REQUESTED',
+}
+
+export enum OrderUserStatus {
+  REQUESTED = 'Requested',
+  COMPLETED = 'Completed',
+}
+

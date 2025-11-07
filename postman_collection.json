@@ -1,0 +1,463 @@
+{
+  "info": {
+    "name": "Order Management System API",
+    "description": "Complete API collection for Order Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "order_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\",\n  \"name\": \"John User\",\n  \"role\": \"user\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register Team A",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teama@example.com\",\n  \"password\": \"password123\",\n  \"name\": \"Team A Member\",\n  \"role\": \"team_a\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register Team B",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teamb@example.com\",\n  \"password\": \"password123\",\n  \"name\": \"Team B Member\",\n  \"role\": \"team_b\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "console.log('=== Login User Request ===');",
+                  "var currentToken = pm.collectionVariables.get('access_token');",
+                  "if (currentToken) {",
+                  "    console.log('Current token exists (will be replaced)');",
+                  "} else {",
+                  "    console.log('No existing token');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "console.log('Response status:', pm.response.code);",
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "    try {",
+                  "        var jsonData = pm.response.json();",
+                  "        console.log('Response structure:', JSON.stringify(jsonData).substring(0, 100) + '...');",
+                  "        if (jsonData.success && jsonData.data && jsonData.data.access_token) {",
+                  "            pm.collectionVariables.set('access_token', jsonData.data.access_token);",
+                  "            pm.collectionVariables.set('user_id', jsonData.data.user.id);",
+                  "            console.log('✓ Token saved successfully:', jsonData.data.access_token.substring(0, 30) + '...');",
+                  "            console.log('✓ User ID saved:', jsonData.data.user.id);",
+                  "        } else {",
+                  "            console.log('✗ Error: Token not found in response');",
+                  "            console.log('Response data:', JSON.stringify(jsonData, null, 2));",
+                  "        }",
+                  "    } catch (e) {",
+                  "        console.log('✗ Error parsing response:', e.message);",
+                  "        console.log('Raw response:', pm.response.text());",
+                  "    }",
+                  "} else {",
+                  "    console.log('✗ Login failed with status:', pm.response.code);",
+                  "    console.log('Response:', pm.response.text());",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Team A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "console.log('Response status:', pm.response.code);",
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "    try {",
+                  "        var jsonData = pm.response.json();",
+                  "        if (jsonData.success && jsonData.data && jsonData.data.access_token) {",
+                  "            pm.collectionVariables.set('access_token', jsonData.data.access_token);",
+                  "            console.log('✓ Token saved:', jsonData.data.access_token.substring(0, 30) + '...');",
+                  "        } else {",
+                  "            console.log('✗ Error: Token not found in response');",
+                  "            console.log('Response:', JSON.stringify(jsonData, null, 2));",
+                  "        }",
+                  "    } catch (e) {",
+                  "        console.log('✗ Error parsing response:', e.message);",
+                  "    }",
+                  "} else {",
+                  "    console.log('✗ Login failed with status:', pm.response.code);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teama@example.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Team B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "console.log('Response status:', pm.response.code);",
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "    try {",
+                  "        var jsonData = pm.response.json();",
+                  "        if (jsonData.success && jsonData.data && jsonData.data.access_token) {",
+                  "            pm.collectionVariables.set('access_token', jsonData.data.access_token);",
+                  "            console.log('✓ Token saved:', jsonData.data.access_token.substring(0, 30) + '...');",
+                  "        } else {",
+                  "            console.log('✗ Error: Token not found in response');",
+                  "            console.log('Response:', JSON.stringify(jsonData, null, 2));",
+                  "        }",
+                  "    } catch (e) {",
+                  "        console.log('✗ Error parsing response:', e.message);",
+                  "    }",
+                  "} else {",
+                  "    console.log('✗ Login failed with status:', pm.response.code);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teamb@example.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Create Order",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var token = pm.collectionVariables.get('access_token');",
+                  "if (!token) {",
+                  "    console.log('ERROR: access_token variable is empty! Please run Login User first.');",
+                  "} else {",
+                  "    console.log('Using token:', token.substring(0, 20) + '...');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('order_id', jsonData.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mediaType\": \"video\",\n  \"dimension\": \"1080x1920\",\n  \"duration\": 30,\n  \"userRequirements\": \"Please create a promotional video for our product\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": ["{{base_url}}"],
+              "path": ["orders"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": ["{{base_url}}"],
+              "path": ["orders"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Order by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders/{{order_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["orders", "{{order_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Assign Order to Team B",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignedToTeamB\": \"teamb-user-id\",\n  \"teamANotes\": \"Please work on this order with priority\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders/{{order_id}}/assign",
+              "host": ["{{base_url}}"],
+              "path": ["orders", "{{order_id}}", "assign"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Work (Team B)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teamBNotes\": \"Work completed successfully\",\n  \"finalOutputUrl\": \"https://example.com/output.mp4\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders/{{order_id}}/submit",
+              "host": ["{{base_url}}"],
+              "path": ["orders", "{{order_id}}", "submit"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve and Deliver Order",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders/{{order_id}}/approve",
+              "host": ["{{base_url}}"],
+              "path": ["orders", "{{order_id}}", "approve"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Request Revision",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revisionNotes\": \"Please change the background color to blue and add our logo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders/{{order_id}}/revisions",
+              "host": ["{{base_url}}"],
+              "path": ["orders", "{{order_id}}", "revisions"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Resolve Revision",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders/{{order_id}}/revisions/resolve",
+              "host": ["{{base_url}}"],
+              "path": ["orders", "{{order_id}}", "revisions", "resolve"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
+
