@@ -407,6 +407,3 @@ src/
 - Admin dashboard
 - Analytics and reporting
 
-## License
-
-MIT
